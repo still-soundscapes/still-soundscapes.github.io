@@ -144,6 +144,39 @@
       margin: 38px 0 14px;
     }
 
+    .gallery {
+      max-width: 536px;
+      margin: 0 auto;
+    }
+    .gallery-phones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .shot {
+      margin: 0;
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
+    }
+    @media (prefers-color-scheme: dark) {
+      .shot img {
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      }
+    }
+    .shot figcaption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     .scene-list {
       background: var(--card);
       border: 1px solid var(--border);
@@ -226,6 +259,8 @@
         padding: 30px 22px;
       }
       .cta-row { justify-content: center; }
+      .gallery-phones { gap: 12px; margin-bottom: 14px; }
+      .shot img { border-radius: 14px; }
       .scene-row { grid-template-columns: 11px 1fr; }
       .knobs { grid-column: 2; justify-self: start; }
       .pillars { grid-template-columns: 1fr; }
@@ -253,6 +288,24 @@
           <span class="price-note">$0.99 once · iPhone &amp; iPad</span>
         </div>
       </div>
+    </section>
+
+    <h2>A look inside</h2>
+    <section class="gallery" aria-label="App screenshots">
+      <div class="gallery-phones">
+        <figure class="shot">
+          <img src="screenshots/iphone-veil-light.png" alt="Still on iPhone in Light Mode showing the Veil soundscape" width="786" height="1504" loading="lazy">
+          <figcaption>Veil · iPhone (Light)</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/iphone-cabin-dark.png" alt="Still on iPhone in Dark Mode showing the Cabin soundscape with a 30-minute sleep timer" width="786" height="1504" loading="lazy">
+          <figcaption>Cabin · iPhone (Dark)</figcaption>
+        </figure>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/ipad-canopy-light.png" alt="Still on iPad in landscape showing the Canopy soundscape in a two-column layout" width="2048" height="1536" loading="lazy">
+        <figcaption>Canopy · iPad</figcaption>
+      </figure>
     </section>
 
     <h2>Five soundscapes to settle into</h2>
