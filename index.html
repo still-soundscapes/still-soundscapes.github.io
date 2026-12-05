@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still — 3D Ambient Noise for iPhone, iPad &amp; Mac</title>
+  <meta name="description" content="Five 100% procedural 3D noisescapes crafted for focus, rest, and sleep. Personalized Spatial Audio, optional head tracking, zero subscriptions, zero tracking.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --card: #fcfbf7;
+      --tint: #f2ede6;
+      --border: #dad6cc;
+      --ink: #262b29;
+      --muted: #666b63;
+      --accent: #4f6199;
+      --veil: #4f6199;
+      --cabin: #8a5c3b;
+      --ember: #a84d2e;
+      --canopy: #3b734f;
+      --undertow: #2e7387;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171c;
+        --card: #21242b;
+        --tint: #2d333d;
+        --border: rgba(255, 255, 255, 0.1);
+        --ink: #f0ede8;
+        --muted: #abadaf;
+        --accent: #8fa3e0;
+        --veil: #8fa3e0;
+        --cabin: #c7946b;
+        --ember: #e08557;
+        --canopy: #7ab88c;
+        --undertow: #70b8c7;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 22px 64px;
+    }
+    nav {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .wordmark {
+      font-family: Georgia, "New York", serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 32px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    .app-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 25px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      display: block;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: Georgia, "New York", serif;
+      font-weight: 500;
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 52ch;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--tint);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      font-family: Georgia, "New York", serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+      margin: 40px 0 16px;
+    }
+
+    .scene-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .scene-row {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .scene-row:last-child { border-bottom: none; }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .scene-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .scene-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+    .knobs {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--tint);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .pillar h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 620px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        padding: 30px 22px;
+      }
+      .actions { justify-content: center; }
+      .scene-row {
+        grid-template-columns: 12px 1fr;
+      }
+      .knobs {
+        grid-column: 2;
+        justify-self: start;
+      }
+      .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="wordmark" href="index.html">still</a>
+      <div class="nav-links">
+        <a href="#noisescapes">Noisescapes</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/still-soundscapes/still">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <img class="app-icon" src="icon.png" alt="Still 3D orbital app icon" width="112" height="112">
+      <div>
+        <h1>A little space to breathe.</h1>
+        <p>Five 100% procedural 3D ambient noisescapes for iPhone, iPad, and Mac — synthesized live across twelve spatial audio sources with Personalized Spatial Audio, optional head tracking, and zero loops or subscriptions.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/still-soundscapes/still">iOS &amp; iPadOS · $0.99 (Coming Soon)</a>
+          <a class="btn btn-secondary" href="https://github.com/still-soundscapes/still">View Source (AGPL-3.0)</a>
+        </div>
+      </div>
+    </section>
+
+    <h2 id="noisescapes">Five procedural 3D noisescapes</h2>
+    <div class="scene-list">
+      <div class="scene-row">
+        <span class="dot" style="background: var(--veil);"></span>
+        <div>
+          <div class="scene-name">Veil</div>
+          <div class="scene-desc">Dissolving 3D noise with an orbiting mid-band, deep velvet floor, and non-repeating overhead canopy.</div>
+        </div>
+        <span class="knobs">Shade · Drift</span>
+      </div>
+      <div class="scene-row">
+        <span class="dot" style="background: var(--cabin);"></span>
+        <div>
+          <div class="scene-name">Cabin</div>
+          <div class="scene-desc">A sheltered wooden interior surrounded by soft muffled rain on the roof overhead and distant weather outside.</div>
+        </div>
+        <span class="knobs">Weather · Room</span>
+      </div>
+      <div class="scene-row">
+        <span class="dot" style="background: var(--ember);"></span>
+        <div>
+          <div class="scene-name">Ember</div>
+          <div class="scene-desc">Pure moving 3D hearth glow with gentle thermal convection and capped warmth — zero harsh crackles.</div>
+        </div>
+        <span class="knobs">Flicker · Warmth</span>
+      </div>
+      <div class="scene-row">
+        <span class="dot" style="background: var(--canopy);"></span>
+        <div>
+          <div class="scene-name">Canopy</div>
+          <div class="scene-desc">Counter-drifting woodland breeze, irregular gusts, and an airy rustling leaf canopy overhead.</div>
+        </div>
+        <span class="knobs">Breeze · Leaves</span>
+      </div>
+      <div class="scene-row">
+        <span class="dot" style="background: var(--undertow);"></span>
+        <div>
+          <div class="scene-name">Undertow</div>
+          <div class="scene-desc">Slow rolling 3D ocean swells with time-delayed sea mist receding softly past your ears.</div>
+        </div>
+        <span class="knobs">Swell · Spray</span>
+      </div>
+    </div>
+
+    <h2>Built for quiet focus and overnight rest</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Never repeats</h3>
+        <p>Synthesized live in C++17 with Poisson-timed spectral drift — no looped audio recordings and no sudden loudness jumps between scenes.</p>
+      </div>
+      <div class="pillar">
+        <h3>Personalized Spatial Audio</h3>
+        <p>Uses Apple’s Personalized Spatial Audio profile and optional Dynamic Head Tracking you can turn off in one tap when lying down.</p>
+      </div>
+      <div class="pillar">
+        <h3>Sleep Focus, Siri &amp; Control Center</h3>
+        <p>Automate bedtime with iOS Sleep Focus, toggle playback in one tap from Control Center, and AirPlay straight to a bedroom HomePod.</p>
+      </div>
+      <div class="pillar">
+        <h3>Private &amp; open source</h3>
+        <p>100% offline with zero accounts, analytics, or subscriptions. Pay $0.99 once on the App Store, or build it yourself under AGPL-3.0.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Still Soundscapes · Source licensed under <a href="https://github.com/still-soundscapes/still/blob/main/LICENSE">GNU AGPL-3.0</a></span>
+      <span><a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>

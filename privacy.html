@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Still</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --card: #fcfbf7;
+      --border: #dad6cc;
+      --ink: #262b29;
+      --muted: #666b63;
+      --accent: #4f6199;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14171c;
+        --card: #21242b;
+        --border: rgba(255, 255, 255, 0.1);
+        --ink: #f0ede8;
+        --muted: #abadaf;
+        --accent: #8fa3e0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 20px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 640px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+    }
+    .wordmark {
+      font-family: Georgia, "New York", serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    nav a.back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    nav a.back:hover { color: var(--ink); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-family: Georgia, "New York", serif;
+      font-weight: 500;
+      font-size: 1.55rem;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    p { margin: 0 0 12px; color: var(--ink); }
+    p.muted { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-size: 0.88em;
+      background: rgba(128, 128, 128, 0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a class="wordmark" href="index.html">still</a>
+      <a class="back" href="index.html">← Home</a>
+    </nav>
+
+    <section>
+      <h1>Privacy Policy</h1>
+      <p><strong>Still collects no personal data.</strong></p>
+      <p>Still operates 100% offline on your device. It requires no account, makes no network connections, contains no third-party analytics or advertising SDKs, and never accesses your microphone, camera, location, or contacts.</p>
+
+      <h2>Local Preferences</h2>
+      <p>Your active noisescape, per-scene slider settings, sleep timer duration, and head-tracking preference are saved locally on your device using Apple’s standard <code>UserDefaults</code> so Still remembers your preferences between sessions. This data never leaves your device.</p>
+
+      <h2>Spatial Audio &amp; Head Tracking</h2>
+      <p>When enabled in iOS or macOS, Apple’s system audio frameworks apply your Personalized Spatial Audio profile and AirPods head-orientation sensors directly on-device inside Apple’s spatial renderer. Still never reads, stores, logs, or transmits your ear profile or motion telemetry.</p>
+
+      <h2>Questions</h2>
+      <p>If you have any privacy questions, please visit our <a href="support.html">Support page</a> or open an issue at <a href="https://github.com/still-soundscapes/still/issues">github.com/still-soundscapes/still</a>.</p>
+    </section>
+
+    <footer>Still Soundscapes · Effective December 2026</footer>
+  </main>
+</body>
+</html>
