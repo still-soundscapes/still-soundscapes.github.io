@@ -11,7 +11,7 @@
       --card: #fcfbf7;
       --border: #dad6cc;
       --ink: #262b29;
-      --muted: #666b63;
+      --muted: #61665e;
       --accent: #4f6199;
     }
     @media (prefers-color-scheme: dark) {
@@ -20,94 +20,106 @@
         --card: #21242b;
         --border: rgba(255, 255, 255, 0.1);
         --ink: #f0ede8;
-        --muted: #abadaf;
+        --muted: #b0b3b8;
         --accent: #8fa3e0;
       }
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 36px 20px 64px;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 640px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 28px 22px 64px; }
     nav {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 28px;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 44px;
     }
     .wordmark {
       font-family: Georgia, "New York", serif;
       font-size: 1.75rem;
       font-weight: 500;
+      letter-spacing: -0.02em;
       color: var(--ink);
       text-decoration: none;
     }
-    nav a.back { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-    nav a.back:hover { color: var(--ink); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] { color: var(--ink); font-weight: 500; }
     section {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 18px;
+      padding: 28px 30px;
+      max-width: 680px;
     }
     h1 {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-family: Georgia, "New York", serif;
       font-weight: 500;
-      font-size: 1.55rem;
+      font-size: 1.6rem;
     }
-    h2 {
-      margin: 20px 0 6px;
-      font-size: 1rem;
-      font-weight: 600;
-    }
+    h2 { margin: 22px 0 8px; font-size: 1rem; font-weight: 600; }
     p, li { margin: 0 0 10px; }
     ol { padding-left: 20px; margin: 6px 0 12px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 0.84rem;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
       color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <main>
-    <nav>
+  <div class="wrap">
+    <nav aria-label="Main">
       <a class="wordmark" href="index.html">still</a>
-      <a class="back" href="index.html">← Home</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
     </nav>
 
     <section>
-      <h1>Support &amp; Tips</h1>
-      <p>Need help, found a bug, or have listening feedback? Open an issue on <a href="https://github.com/still-soundscapes/still/issues">GitHub Issues</a>.</p>
+      <h1>Support &amp; listening tips</h1>
+      <p>Questions, feedback, or a bug to report? Open an issue on <a href="https://github.com/still-soundscapes/still/issues" rel="noopener">GitHub Issues ↗</a>.</p>
 
-      <h2>Getting the best 3D spatial sound</h2>
-      <p>Still is designed for headphones — especially AirPods with <strong>Personalized Spatial Audio</strong> enabled in <em>iPhone Settings → [Your AirPods] → Personalized Spatial Audio</em>. You can also tap the AirPlay icon beside Play to stream Still to a HomePod or AirPlay 2 speaker.</p>
+      <h2>Getting the clearest 3D sound</h2>
+      <p>Still shines on headphones, especially AirPods with <strong>Personalized Spatial Audio</strong> set up in <em>iPhone Settings → [Your AirPods] → Personalized Spatial Audio</em>. You can also tap the AirPlay button next to Play to listen on a HomePod.</p>
 
-      <h2>Head Tracking while sleeping</h2>
-      <p>Dynamic Head Tracking keeps each soundscape anchored in space while sitting or working. If you are lying on a pillow, switch <strong>Head tracking</strong> off inside Still so the 3D field stays centered — this also extends overnight AirPods battery life.</p>
+      <h2>Lying down with headphones</h2>
+      <p>Head tracking keeps each soundscape anchored around you while you sit or move. When you lie down on a pillow, turn <strong>Head tracking</strong> off inside Still so the sound stays centered and your AirPods battery lasts longer overnight.</p>
 
-      <h2>Automating bedtime with iOS Sleep Focus</h2>
+      <h2>Starting Still automatically at bedtime</h2>
       <ol>
-        <li>Open Apple’s <strong>Shortcuts</strong> app → <strong>Automation</strong> → <strong>+</strong>.</li>
-        <li>Choose <strong>Sleep</strong> (<em>When Wind Down Begins</em> or <em>When Bedtime Begins</em>) and select <em>Run Immediately</em>.</li>
-        <li>Add the <strong>Play Soundscape</strong> action from <strong>Still</strong>, choose your preferred scene, set a sleep timer, and set <em>Head Tracking</em> to <strong>Off</strong>.</li>
+        <li>Open Apple’s <strong>Shortcuts</strong> app, tap <strong>Automation</strong>, then tap <strong>+</strong>.</li>
+        <li>Choose <strong>Sleep</strong> (<em>When Wind Down Begins</em> or <em>When Bedtime Begins</em>) and set it to <em>Run Immediately</em>.</li>
+        <li>Add the <strong>Play Soundscape</strong> action from <strong>Still</strong>, pick your favorite soundscape, choose a sleep timer, and set <em>Head Tracking</em> to <strong>Off</strong>.</li>
       </ol>
 
-      <h2>Control Center toggle (iOS 18+)</h2>
-      <p>Swipe down Control Center, tap <strong>+</strong> → <strong>Add a Control</strong>, and search for <strong>Still</strong> to add a one-tap Play/Pause toggle to Control Center or your Lock Screen.</p>
+      <h2>Adding a Control Center toggle (iOS 18+)</h2>
+      <p>Swipe down Control Center, tap <strong>+</strong> → <strong>Add a Control</strong>, and search for <strong>Still</strong> to add a one-tap Play/Pause button to Control Center or your Lock Screen.</p>
     </section>
 
-    <footer><a href="privacy.html">Privacy Policy</a> · <a href="https://github.com/still-soundscapes/still">Source Code (AGPL-3.0)</a></footer>
-  </main>
+    <footer>
+      <span>Still Soundscapes · Open source on <a href="https://github.com/still-soundscapes/still" rel="noopener">GitHub ↗</a></span>
+      <span><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
 </body>
 </html>
